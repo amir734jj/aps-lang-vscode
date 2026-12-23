@@ -3,6 +3,8 @@
 VS Code language support for APS, Professor John Boyland's attribute grammar
 language. The extension works without modifying or embedding the APS repository.
 
+[Extension Link](https://marketplace.visualstudio.com/manage/publishers/amir734jj/extensions/cool-uwm/hub?_a=manageExtension)
+
 ## IDE features
 
 - TextMate highlighting based on the APS Flex lexer
