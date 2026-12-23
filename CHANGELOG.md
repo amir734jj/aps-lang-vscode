@@ -2,6 +2,11 @@
 
 All notable changes to the "aps-lang" extension will be documented in this file.
 
+## [0.1.3]
+
+- Updated dependencies within their existing version ranges.
+- Fixed automated Visual Studio Marketplace publishing.
+
 ## [0.1.2]
 
 - Added attribute-only completion after `.` inside and outside top-level match bodies,
