@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: build-vsix-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
 jobs:
   build:
@@ -95,3 +95,29 @@ jobs:
           while read -r release; do
             [[ -z "$release" ]] || gh release delete "$release" --yes
           done < <(gh release list --limit 100 --json tagName --jq '.[] | select(.tagName != "latest") | .tagName')
+
+  publish-marketplace:
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: publish-marketplace
+      cancel-in-progress: false
+
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download tested VSIX
+        uses: actions/download-artifact@v4
+        with:
+          name: aps-lang-vsix
+
+      - name: Publish new version to Visual Studio Marketplace
+        run: npm exec --yes --package=@vscode/vsce@4.0.0 -- vsce publish --oidc --skip-duplicate --packagePath aps-lang-latest.vsix
