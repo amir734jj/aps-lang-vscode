@@ -120,4 +120,4 @@ jobs:
           name: aps-lang-vsix
 
       - name: Publish new version to Visual Studio Marketplace
-        run: npm exec --yes --package=@vscode/vsce@4.0.0 -- vsce publish --oidc --skip-duplicate --packagePath aps-lang-latest.vsix
+        run: npm exec --yes --package=@vscode/vsce@4.1.1 -- vsce publish --oidc --skip-duplicate --packagePath aps-lang-latest.vsix
